@@ -7,18 +7,62 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Planned
+
+- Move the readings from SQLite to a production time-series database
+
+## [1.1.1] - 2026-12-14
+
+### Fixed
+
+- On Windows, the desktop app could fail to start its forecasting engine right after an update,
+  when the old data folder was still briefly in use. The engine now swaps the old and new data
+  folders instead of deleting one and creating it again
+- Desktop builds of versions before 1.0.0 picked up the newest scikit-learn, which fails to import
+  once frozen. They now use 1.5.2, like later versions
+
+## [1.1.0] - 2026-12-14
+
+### Added
+
+- A desktop app for Windows, macOS (Apple Silicon) and Linux, with the backend and trained models
+  built in, so it needs no Python or Node. It shows a loading screen while the forecasting engine
+  starts, then the dashboard, and stops the engine when it closes. Installers: `.exe` and `.msi` on
+  Windows, `.dmg` on macOS, `.AppImage` and `.deb` on Linux
+- In-app updates: the app checks GitHub for a new version when it starts, and from Help > Check
+  for updates. Updates are signed and checked before they're installed
+- Opening the app while it's already running brings up the open window
+- Report downloads open in the browser from the desktop app
+- A release workflow that builds and signs the installers on all three systems, and can add them to
+  older versions too
+
+### Fixed
+
+- `statsmodels` failed to import on new installs because scipy wasn't pinned and scipy 1.16 removed
+  something it uses. scipy is now pinned to 1.14.1
+
+## [1.0.1] - 2026-12-14
+
 ### Changed
 
+- `run.sh` now works properly on macOS and Linux. It picks a supported Python (3.10 to 3.12), says
+  what to install when OpenMP or `python3-venv` is missing, points Intel Mac users to Docker,
+  installs the CPU-only PyTorch on Linux, opens the dashboard in the browser, and stops both servers
+  on Ctrl+C. It and the Docker entrypoint are now marked executable in git
+- The README covers setup on Windows, macOS and Linux, including the manual steps for each
+- CI runs the backend tests on Windows, macOS and Linux, and starts the app with `run.sh` on macOS
+  and Linux to check that the API and the dashboard come up
+- The backend's forecast service is split into modules for readings, forecasts, training,
+  anomalies, the live feed and saved models, and the model, alert and report code is broken into
+  smaller functions with named thresholds
+- The Model Lab and Reports pages share one table component and one set of number formatters
+- Backend lint and formatting with Ruff, and dashboard formatting with Prettier, both checked in CI
 - The model training notebook now matches the app: the autoencoder uses the same five consumption
   channels and severity rules, and new sections benchmark ARIMA, SVR and LightGBM and run an XGBoost
   feature ablation. Both notebooks were re-run, so their saved outputs match the Model Lab
 - The preprocessing notebook writes the same columns as the backend and checks that the four zones add
   up to the house total
 - Screenshots refreshed, and a Reports & Alerts screenshot added
-
-### Planned
-
-- Move the readings from SQLite to a production time-series database
 
 ## [1.0.0] - 2026-10-12
 
